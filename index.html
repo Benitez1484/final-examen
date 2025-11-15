@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caso Forense: TecnoBodega S.A.</title>
+    <style>
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1F4E78;
+            --secondary-color: #2E75B5;
+            --accent-color: #FF6B6B;
+            --success-color: #51CF66;
+            --warning-color: #FF922B;
+            --danger-color: #FF6B6B;
+            --bg-color: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-primary: #212529;
+            --text-secondary: #6C757D;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-top: 8px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header with Logo */
+        header {
+            background: var(--card-bg);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(46, 117, 181, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .header-logo {
+            max-width: 180px;
+            height: auto;
+            margin-bottom: 20px;
+            animation: fadeInScale 1s ease-out;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 10px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .typing-effect {
+            border-right: 3px solid var(--primary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: var(--primary-color); }
+        }
+
+        header .subtitle {
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Student Info */
+        .student-info {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: slideInRight 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .student-info h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-info p {
+            color: white;
+            font-size: 1.1rem;
+            margin: 8px 0;
+            font-weight: 500;
+        }
+
+        .student-info .carnet {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            backdrop-filter: blur(10px);
+        }
+
+        .case-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-badge:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-badge strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        /* Navigation with 3D effect */
+        nav {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(46, 117, 181, 0.1), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        nav button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        nav button:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        nav button.active {
+            background: var(--accent-color);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        /* Sections with parallax */
+        .section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .section:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-color);
+            transition: width 0.5s ease;
+        }
+
+        .section:hover h2::after {
+            width: 200px;
+        }
+
+        .section h3 {
+            color: var(--secondary-color);
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin: 25px 0 15px 0;
+        }
+
+        /* Timeline with enhanced effects */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+            box-shadow: 0 0 10px rgba(46, 117, 181, 0.5);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            padding: 20px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+            animation: slideRight 0.6s ease-out;
+            opacity: 0;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-color);
+            border: 4px solid var(--card-bg);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.2);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% {
+                box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 107, 107, 0.1);
+            }
+        }
+
+        .timeline-date {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content {
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        /* Evidence Cards with 3D flip effect */
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .evidence-card {
+            background: var(--bg-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary-color);
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .evidence-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(46, 117, 181, 0.05));
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .evidence-card:hover::after {
+            opacity: 1;
+        }
+
+        .evidence-card:hover {
+            transform: translateY(-12px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .evidence-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .evidence-number {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            animation: rotate-scale 3s ease-in-out infinite;
+        }
+
+        @keyframes rotate-scale {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.1) rotate(180deg);
+            }
+        }
+
+        .evidence-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: pulse-badge 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-badge {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .status-admisible {
+            background: #D3F9D8;
+            color: #2F9E44;
+        }
+
+        .status-no-admisible {
+            background: #FFE3E3;
+            color: #C92A2A;
+        }
+
+        .status-parcial {
+            background: #FFE8CC;
+            color: #E67700;
+        }
+
+        .evidence-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .evidence-details {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .evidence-details li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .evidence-details li:hover {
+            padding-left: 30px;
+            color: var(--primary-color);
+        }
+
+        .evidence-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .evidence-details li:hover::before {
+            transform: translateX(5px) scale(1.2);
+        }
+
+        .evidence-reason {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+            margin-top: 15px;
+        }
+
+        .evidence-reason strong {
+            color: var(--accent-color);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Analysis Tables with hover effects */
+        .analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .analysis-table thead {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .analysis-table th,
+        .analysis-table td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .analysis-table th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .analysis-table tbody tr {
+            border-bottom: 1px solid #E9ECEF;
+            transition: all 0.3s ease;
+        }
+
+        .analysis-table tbody tr:hover {
+            background: var(--bg-color);
+            transform: scale(1.02);
+        }
+
+        /* Alert Box with icon animation */
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid;
+            animation: slideRight 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert::before {
+            content: '⚠️';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-50%);
+            }
+            50% {
+                transform: translateY(-60%);
+            }
+        }
+
+        .alert-info {
+            background: #E7F3FF;
+            border-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .alert-info::before {
+            content: 'ℹ️';
+        }
+
+        .alert-danger {
+            background: #FFE6E6;
+            border-color: var(--danger-color);
+            color: #C92A2A;
+        }
+
+        .alert-danger::before {
+            content: '⚠️';
+        }
+
+        .alert-warning {
+            background: #FFF3E0;
+            border-color: var(--warning-color);
+            color: #E67700;
+        }
+
+        .alert-warning::before {
+            content: '⚡';
+        }
+
+        .alert-success {
+            background: #D3F9D8;
+            border-color: var(--success-color);
+            color: #2F9E44;
+        }
+
+        .alert-success::before {
+            content: '✅';
+        }
+
+        .alert strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Key Points with counting animation */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-point::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .key-point:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .key-point-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .key-point-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .key-point-text {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer with gradient */
+        footer {
+            background: var(--card-bg);
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46, 117, 181, 0.1), transparent);
+            animation: slide 3s ease-in-out infinite;
+        }
+
+        @keyframes slide {
+            100% {
+                left: 100%;
+            }
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scroll to top button */
+        #scrollToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: bounce-in 0.5s ease-out;
+        }
+
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        #scrollToTop:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            header {
+                padding: 25px 15px;
+            }
+
+            .header-logo {
+                max-width: 120px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline-item::before {
+                left: -37px;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav button {
+                width: 100%;
+            }
+
+            .analysis-table {
+                font-size: 0.85rem;
+            }
+
+            .analysis-table th,
+            .analysis-table td {
+                padding: 10px;
+            }
+
+            #scrollToTop {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            nav, #scrollToTop, #particles-js {
+                display: none;
+            }
+        }
+
+        /* Hash Display */
+        .hash-display {
+            font-family: 'Courier New', monospace;
+            background: #2D3748;
+            color: #68D391;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            position: relative;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(104, 211, 145, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(104, 211, 145, 0.8);
+            }
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-column {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-column:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .comparison-column h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .comparison-column ul {
+            list-style: none;
+        }
+
+        .comparison-column li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-column li:hover {
+            padding-left: 30px;
+        }
+
+        .comparison-column.positive li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .comparison-column.negative li::before {
+            content: '✗';
+            position: absolute;
+            left: 0;
+            color: var(--danger-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 9998;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--secondary-color), var(--accent-color));
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">Cargando Caso Forense...</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTop" title="Volver arriba">↑</button>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <img src="UMG.png" alt="Logo Universidad Mariano Gálvez" class="header-logo" onerror="this.src='UMG.svg'; this.onerror=null;">
+            <h1>🔍 CASO FORENSE DIGITAL</h1>
+            <p class="subtitle">Robo de Información y Manipulación de Datos Contables</p>
+            <p class="subtitle"><strong>TecnoBodega S.A.</strong></p>
+            
+            <!-- Student Info -->
+            <div class="student-info">
+                <h3>👨‍🎓 Presentado por:</h3>
+                <p><strong>Santos Benitez Santiago Simon Hernandez</strong></p>
+                <p class="carnet">📋 Carnet: 2290 21 9304</p>
+            </div>
+            
+            <div class="case-info">
+                <div class="info-badge">
+                    <strong>Fecha del Incidente</strong>
+                    3 de septiembre de 2025
+                </div>
+                <div class="info-badge">
+                    <strong>Sospechoso Principal</strong>
+                    Carlos Méndez
+                </div>
+                <div class="info-badge">
+                    <strong>Perito Forense</strong>
+                    Lic. Ana Robles
+                </div>
+                <div class="info-badge">
+                    <strong>Estado del Caso</strong>
+                    Bajo Investigación
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><button class="nav-btn active" data-section="resumen">📋 Resumen</button></li>
+                <li><button class="nav-btn" data-section="timeline">⏱️ Línea de Tiempo</button></li>
+                <li><button class="nav-btn" data-section="evidencias">🗂️ Evidencias</button></li>
+                <li><button class="nav-btn" data-section="analisis">📊 Análisis</button></li>
+                <li><button class="nav-btn" data-section="conclusiones">✅ Conclusiones</button></li>
+            </ul>
+        </nav>
+
+        <!-- Resumen Section -->
+        <section id="resumen" class="section">
+            <h2>📋 Resumen Ejecutivo del Caso</h2>
+            
+            <div class="alert alert-danger">
+                <strong>⚠️ Incidente Crítico</strong>
+                TecnoBodega S.A. reporta irregularidades graves en su sistema contable, incluyendo movimientos no autorizados, eliminación de 32 facturas, y generación de 5 notas de crédito falsas por montos elevados dirigidas al proveedor "Distribuciones Roble".
+            </div>
+
+            <h3>Contexto del Caso</h3>
+            <p>La empresa TecnoBodega S.A., dedicada a la distribución de repuestos industriales, detectó irregularidades graves en su sistema contable. El Departamento Financiero reportó movimientos no autorizados y la eliminación de documentación crítica.</p>
+
+            <div class="key-points">
+                <div class="key-point">
+                    <div class="key-point-icon">👤</div>
+                    <div class="key-point-title">Sospechoso</div>
+                    <div class="key-point-text">Carlos Méndez, empleado despedido 10 días antes del incidente por bajo rendimiento</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">💰</div>
+                    <div class="key-point-title">Fraude Detectado</div>
+                    <div class="key-point-text">32 facturas eliminadas + 5 notas de crédito falsas</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">🔐</div>
+                    <div class="key-point-title">Acceso No Autorizado</div>
+                    <div class="key-point-text">Inicio de sesión con cuenta deshabilitada el 3 de septiembre a las 22:18</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">🖥️</div>
+                    <div class="key-point-title">IP de Origen</div>
+                    <div class="key-point-text">192.168.10.44 (equipo asignado a Carlos Méndez)</div>
+                </div>
+            </div>
+
+            <h3>Hallazgos Principales</h3>
+            <ul class="evidence-details">
+                <li>Sesión RDP no autorizada desde equipo del sospechoso</li>
+                <li>Script malicioso "script_conta.py" para borrar registros en lote</li>
+                <li>USB Kingston 32GB con contraseñas y copias de facturas</li>
+                <li>Logs del servidor documentan todas las acciones realizadas</li>
+                <li>Múltiples violaciones a la cadena de custodia comprometen evidencias clave</li>
+            </ul>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="timeline" class="section hidden">
+            <h2>⏱️ Línea de Tiempo Detallada</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">3 de septiembre 2025 - 22:18</div>
+                    <div class="timeline-content">
+                        <strong>Inicio de Sesión No Autorizado</strong><br>
+                        El sistema contable registra un inicio de sesión exitoso con el usuario "cmendez", a pesar de que la cuenta debía estar deshabilitada tras su despido.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">3 de septiembre 2025 - 22:21</div>
+                    <div class="timeline-content">
+                        <strong>Eliminación Masiva de Facturas</strong><br>
+                        Se detecta la eliminación de 32 facturas correspondientes al mes de agosto. Simultáneamente, se generan 5 notas de crédito por montos elevados, todas dirigidas al proveedor "Distribuciones Roble".
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">4 de septiembre 2025 - 08:10</div>
+                    <div class="timeline-content">
+                        <strong>Detección del Incidente</strong><br>
+                        El Departamento Financiero reporta las inconsistencias al Departamento de TI, iniciando la investigación interna.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">4 de septiembre 2025 - 09:22</div>
+                    <div class="timeline-content">
+                        <strong>Identificación de la IP de Origen</strong><br>
+                        El jefe de TI revisa la actividad del servidor y descubre que la sesión se originó desde la IP interna 192.168.10.44, asignada previamente al equipo de Carlos Méndez, almacenado en bodega.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">4 de septiembre 2025 - 11:40</div>
+                    <div class="timeline-content">
+                        <strong>Orden de Preservación de Evidencia</strong><br>
+                        El Gerente General ordena preservar el equipo para análisis forense. <span style="color: var(--danger-color); font-weight: bold;">⚠️ CRÍTICO: El jefe de TI enciende el equipo antes de la llegada del perito para "ver si había algo extraño", comprometiendo la evidencia.</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">4 de septiembre 2025 - 12:15</div>
+                    <div class="timeline-content">
+                        <strong>Contacto con Perito Forense</strong><br>
+                        Se solicita la intervención de la Lic. Ana Robles, perito forense digital externo certificado.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">5 de septiembre 2025 - 08:00</div>
+                    <div class="timeline-content">
+                        <strong>Inicio del Proceso Forense</strong><br>
+                        Comienza el proceso formal de adquisición forense de evidencias. La Lic. Ana Robles crea una imagen bit-a-bit del disco SSD utilizando FTK Imager y calcula los hashes MD5 y SHA-256 para garantizar la integridad.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evidencias Section -->
+        <section id="evidencias" class="section hidden">
+            <h2>🗂️ Análisis de Evidencias Recolectadas</h2>
+            
+            <div class="alert alert-info">
+                <strong>📌 Criterios de Admisibilidad Forense</strong>
+                Para que una evidencia sea admisible en juicio debe cumplir con: (1) Integridad demostrable, (2) Autenticidad verificable, (3) Cadena de custodia completa, y (4) Método de recolección apropiado.
+            </div>
+
+            <div class="evidence-grid">
+                <!-- Evidencia 1 -->
+                <div class="evidence-card">
+                    <div class="evidence-header">
+                        <div class="evidence-number">1</div>
+                        <span class="evidence-status status-no-admisible">❌ No Admisible</span>
+                    </div>
+                    <div class="evidence-title">💻 Computadora HP ProDesk 600 G4</div>
+                    <ul class="evidence-details">
+                        <li>SSD 512GB con script_conta.py</li>
+                        <li>Evidencia de conexión RDP</li>
+                        <li>Última modificación: 3 sept 2025 - 21:57</li>
+                        <li>Estado: Apagada en bodega</li>
+                    </ul>
+                    <div class="evidence-reason">
+                        <strong>Razón de Inadmisibilidad:</strong>
+                        Cadena de custodia comprometida. El jefe de TI encendió el equipo antes de la llegada del perito, alterando potencialmente timestamps, archivos temporales y perdiendo evidencia volátil de la memoria RAM.
+                    </div>
+                </div>
+
+                <!-- Evidencia 2 -->
+                <div class="evidence-card">
+                    <div class="evidence-header">
+                        <div class="evidence-number">2</div>
+                        <span class="evidence-status status-admisible">✅ Admisible</span>
+                    </div>
+                    <div class="evidence-title">📊 Logs del Servidor Contable</div>
+                    <ul class="evidence-details">
+                        <li>Inicio de sesión usuario cmendez</li>
+                        <li>Eliminación de facturas documentada</li>
+                        <li>Creación de notas de crédito sospechosas</li>
+                        <li>Conexión RDP desde IP 192.168.10.44</li>
+                    </ul>
+                    <div class="evidence-reason">
+                        <strong>Razón de Admisibilidad:</strong>
+                        Extracción directa del servidor sin manipulación previa. Mantiene integridad, autenticidad y registro temporal preciso con timestamps sincronizados. Es la evidencia más confiable del caso.
+                    </div>
+                </div>
+
+                <!-- Evidencia 3 -->
+                <div class="evidence-card">
+                    <div class="evidence-header">
+                        <div class="evidence-number">3</div>
+                        <span class="evidence-status status-no-admisible">❌ No Admisible</span>
+                    </div>
+                    <div class="evidence-title">💾 USB Kingston 32GB</div>
+                    <ul class="evidence-details">
+                        <li>Excel con lista de proveedores</li>
+                        <li>Archivo "accesos.txt" con contraseñas</li>
+                        <li>Carpeta con copias de facturas de agosto</li>
+                        <li>Encontrado en cajón del empleado</li>
+                    </ul>
+                    <div class="evidence-reason">
+                        <strong>Razón de Inadmisibilidad:</strong>
+                        Cadena de custodia violada. El supervisor del área lo tomó, lo revisó por su cuenta antes de entregarlo al perito, comprometiendo la integridad mediante modificación de metadatos y posible contaminación.
+                    </div>
+                </div>
+
+                <!-- Evidencia 4 -->
+                <div class="evidence-card">
+                    <div class="evidence-header">
+                        <div class="evidence-number">4</div>
+                        <span class="evidence-status status-no-admisible">❌ No Admisible</span>
+                    </div>
+                    <div class="evidence-title">📸 Capturas de Pantalla</div>
+                    <ul class="evidence-details">
+                        <li>Fotografías con celular personal</li>
+                        <li>Ventanas del sistema contable</li>
+                        <li>Notas de crédito sospechosas</li>
+                        <li>Mensaje de usuario conectado</li>
+                    </ul>
+                    <div class="evidence-reason">
+                        <strong>Razón de Inadmisibilidad:</strong>
+                        Sin cadena de custodia formal. No se resguardó el celular, no hay hash criptográfico, los metadatos EXIF son fácilmente manipulables, y no existe forma de verificar autenticidad o integridad.
+                    </div>
+                </div>
+
+                <!-- Evidencia 5 -->
+                <div class="evidence-card">
+                    <div class="evidence-header">
+                        <div class="evidence-number">5</div>
+                        <span class="evidence-status status-parcial">⚠️ Admisible Parcial</span>
+                    </div>
+                    <div class="evidence-title">📄 Declaración del Proveedor</div>
+                    <ul class="evidence-details">
+                        <li>Empresa: Distribuciones Roble</li>
+                        <li>Declaración: No solicitó notas de crédito</li>
+                        <li>Tipo: Evidencia testimonial</li>
+                    </ul>
+                    <div class="evidence-reason">
+                        <strong>Razón de Admisibilidad Parcial:</strong>
+                        Evidencia testimonial válida pero circunstancial. Debe estar respaldada por documentación escrita y certificada del proveedor para tener pleno valor probatorio.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análisis Section -->
+        <section id="analisis" class="section hidden">
+            <h2>📊 Análisis Técnico y Forense</h2>
+            
+            <h3>🔍 Evaluación de Integridad: Verificación de Hashes</h3>
+            <div class="alert alert-success">
+                <strong>✅ Verificación Exitosa de Integridad</strong>
+                La imagen forense del disco SSD mantiene hashes idénticos, demostrando que no ha sido alterada después de su creación.
+            </div>
+
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th>Fecha de Verificación</th>
+                        <th>Hash MD5</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>5 sept 2025 (Original)</strong></td>
+                        <td><code class="hash-display">6f4c2a91ec8b92c14a2d88d4e3cb65f1</code></td>
+                        <td><span style="color: var(--success-color); font-weight: bold;">✓ Hash Base</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>8 sept 2025</strong></td>
+                        <td><code class="hash-display">6f4c2a91ec8b92c14a2d88d4e3cb65f1</code></td>
+                        <td><span style="color: var(--success-color); font-weight: bold;">✓ Coincide - Sin alteraciones</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>15 nov 2025 (Presentación)</strong></td>
+                        <td><code class="hash-display">6f4c2a91ec8b92c14a2d88d4e3cb65f1</code></td>
+                        <td><span style="color: var(--success-color); font-weight: bold;">✓ Coincide - Admisible</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="alert alert-info">
+                <strong>🔐 Significado Forense:</strong>
+                Los hashes idénticos demuestran matemáticamente que la imagen forense no ha sufrido ninguna alteración desde su creación el 5 de septiembre hasta su presentación el 15 de noviembre (71 días después). Esto garantiza que cualquier hallazgo obtenido del análisis es confiable y reproducible.
+            </div>
+
+            <h3>⚖️ Comparación: Evidencias Admisibles vs No Admisibles</h3>
+            <div class="comparison-table">
+                <div class="comparison-column positive">
+                    <h4>✅ Evidencia Admisible (Logs del Servidor)</h4>
+                    <ul>
+                        <li>Extracción directa sin manipulación</li>
+                        <li>Timestamps sincronizados con NTP</li>
+                        <li>Cadena de custodia preservada</li>
+                        <li>Correlación de eventos verificable</li>
+                        <li>Autenticidad demostrable</li>
+                        <li>Cumple estándares forenses</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-column negative">
+                    <h4>❌ Evidencias No Admisibles</h4>
+                    <ul>
+                        <li>Manipulación antes de adquisición</li>
+                        <li>Cadena de custodia rota</li>
+                        <li>Metadatos alterados</li>
+                        <li>Sin hash criptográfico</li>
+                        <li>Falta de documentación formal</li>
+                        <li>Contaminación cruzada posible</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🚨 Violaciones Críticas a Protocolos Forenses</h3>
+            
+            <div class="alert alert-danger">
+                <strong>⚠️ Violación #1: Contaminación del Equipo HP ProDesk</strong>
+                El jefe de TI encendió el equipo antes de la llegada del perito forense, lo que resultó en:
+                <ul style="margin-top: 10px;">
+                    <li>Modificación de archivos temporales y registro de Windows</li>
+                    <li>Actualización de timestamps (fechas de último acceso)</li>
+                    <li>Pérdida completa de evidencia volátil en memoria RAM</li>
+                    <li>Imposibilidad de certificar el estado original del disco</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ Violación #2: Revisión No Autorizada del USB</strong>
+                Un supervisor revisó el USB por su cuenta antes de entregarlo al perito, violando el principio de preservación de evidencia y causando:
+                <ul style="margin-top: 10px;">
+                    <li>Alteración de metadatos de archivos</li>
+                    <li>Ausencia de documentación del acceso</li>
+                    <li>Posible contaminación cruzada</li>
+                    <li>Pérdida de valor probatorio</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ Violación #3: Capturas Sin Protocolo Forense</strong>
+                Las fotografías fueron tomadas con celular personal sin seguir procedimientos forenses:
+                <ul style="margin-top: 10px;">
+                    <li>No se resguardó el dispositivo móvil</li>
+                    <li>Sin hash criptográfico de las imágenes</li>
+                    <li>Metadatos EXIF fácilmente manipulables</li>
+                    <li>Imposible verificar autenticidad temporal</li>
+                </ul>
+            </div>
+
+            <h3>💡 Recomendaciones para Procedimientos Correctos</h3>
+            <div class="key-points">
+                <div class="key-point">
+                    <div class="key-point-icon">🔒</div>
+                    <div class="key-point-title">Bloqueadores de Escritura</div>
+                    <div class="key-point-text">Usar write blockers hardware para prevenir cualquier modificación de la evidencia original</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">🔐</div>
+                    <div class="key-point-title">Hash Inmediato</div>
+                    <div class="key-point-text">Calcular hashes MD5 y SHA-256 inmediatamente después de la adquisición</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">📋</div>
+                    <div class="key-point-title">Cadena de Custodia</div>
+                    <div class="key-point-text">Documentar cada transferencia con fecha, hora, personas involucradas y motivo</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">👥</div>
+                    <div class="key-point-title">Testigos Presenciales</div>
+                    <div class="key-point-text">Mantener al menos dos testigos durante la recolección de evidencia crítica</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusiones Section -->
+        <section id="conclusiones" class="section hidden">
+            <h2>✅ Conclusiones y Recomendaciones</h2>
+            
+            <div class="alert alert-warning">
+                <strong>⚖️ Veredicto Forense del Caso</strong>
+                El caso presenta evidencia digital sólida (logs del servidor) comprometida por múltiples violaciones a protocolos forenses durante la recolección de otras evidencias clave. La admisibilidad judicial es parcial y requerirá estrategias legales específicas.
+            </div>
+
+            <h3>📊 Resumen de Hallazgos</h3>
+            <table class="analysis-table">
+                <thead>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Evaluación</th>
+                        <th>Impacto en el Caso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Evidencia Digital Principal</strong></td>
+                        <td><span style="color: var(--success-color);">✅ Sólida</span></td>
+                        <td>Los logs del servidor son admisibles y demuestran acceso no autorizado</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cadena de Custodia</strong></td>
+                        <td><span style="color: var(--danger-color);">❌ Comprometida</span></td>
+                        <td>Múltiples evidencias inadmisibles por violaciones a protocolos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Integridad de Imágenes Forenses</strong></td>
+                        <td><span style="color: var(--success-color);">✅ Verificada</span></td>
+                        <td>Hashes coincidentes demuestran no alteración post-adquisición</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Identificación del Responsable</strong></td>
+                        <td><span style="color: var(--warning-color);">⚠️ Alta Probabilidad</span></td>
+                        <td>Usuario cmendez + IP del equipo de Carlos Méndez + patrones temporales</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Valor Probatorio General</strong></td>
+                        <td><span style="color: var(--warning-color);">⚠️ Moderado</span></td>
+                        <td>Evidencia principal sólida, pero evidencias secundarias comprometidas</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>🎯 Estrategia Legal Recomendada</h3>
+            <div class="key-points">
+                <div class="key-point">
+                    <div class="key-point-icon">1️⃣</div>
+                    <div class="key-point-title">Base en Logs del Servidor</div>
+                    <div class="key-point-text">Construir el caso principalmente sobre la Evidencia 2 (logs), que es completamente admisible</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">2️⃣</div>
+                    <div class="key-point-title">Testimonios de Expertos</div>
+                    <div class="key-point-text">La Lic. Ana Robles puede testificar sobre los hallazgos y metodología forense empleada</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">3️⃣</div>
+                    <div class="key-point-title">Evidencia Circunstancial</div>
+                    <div class="key-point-text">Usar las evidencias comprometidas como contexto, no como prueba principal</div>
+                </div>
+                <div class="key-point">
+                    <div class="key-point-icon">4️⃣</div>
+                    <div class="key-point-title">Documentación de Violaciones</div>
+                    <div class="key-point-text">Transparencia sobre errores procesales demuestra honestidad y fortalece credibilidad</div>
+                </div>
+            </div>
+
+            <h3>📝 Lecciones Aprendidas</h3>
+            <div class="alert alert-info">
+                <strong>🎓 Mejores Prácticas para Futuros Casos</strong>
+                <ol style="margin-top: 15px; margin-left: 20px;">
+                    <li><strong>Contacto inmediato con perito:</strong> Llamar al experto forense ANTES de tocar cualquier evidencia</li>
+                    <li><strong>Restricción de acceso:</strong> Aislar el área del incidente y prohibir acceso no autorizado</li>
+                    <li><strong>Documentación fotográfica:</strong> Fotografiar todo in situ antes de mover cualquier elemento</li>
+                    <li><strong>Capacitación del personal:</strong> Entrenar a empleados clave en preservación básica de evidencia</li>
+                    <li><strong>Protocolos escritos:</strong> Establecer procedimientos claros y documentados para respuesta a incidentes</li>
+                    <li><strong>Herramientas apropiadas:</strong> Invertir en equipamiento forense certificado (write blockers, FTK Imager)</li>
+                </ol>
+            </div>
+
+            <h3>🔮 Perspectivas del Caso</h3>
+            <div class="comparison-table">
+                <div class="comparison-column positive">
+                    <h4>✅ Elementos Favorables</h4>
+                    <ul>
+                        <li>Logs del servidor son evidencia sólida e irrefutable</li>
+                        <li>Correlación temporal precisa de eventos</li>
+                        <li>Identificación clara de usuario y equipo de origen</li>
+                        <li>Script malicioso encontrado en equipo del sospechoso</li>
+                        <li>Testimonio del proveedor confirma fraude</li>
+                        <li>Integridad de imagen forense verificada matemáticamente</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-column negative">
+                    <h4>⚠️ Desafíos a Superar</h4>
+                    <ul>
+                        <li>Múltiples evidencias comprometidas por errores procesales</li>
+                        <li>Defensa puede argumentar contaminación de evidencia</li>
+                        <li>Falta de evidencia directa de intención criminal</li>
+                        <li>Posibilidad de que contraseñas fueran robadas por terceros</li>
+                        <li>Necesidad de demostrar que Méndez fue el único con acceso</li>
+                        <li>Tiempo entre despido y acceso puede generar dudas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-success" style="margin-top: 30px;">
+                <strong>📌 Conclusión Final</strong>
+                A pesar de las violaciones a la cadena de custodia en evidencias secundarias, el caso mantiene valor probatorio significativo gracias a la solidez de los logs del servidor. Con una estrategia legal adecuada enfocada en la evidencia admisible y testimonios de expertos, es posible construir un caso convincente contra el sospechoso Carlos Méndez.
+            </div>
+
+            <h3>📄 Documentación Completa</h3>
+            <p>Para acceder al análisis forense completo, cadena de custodia detallada y respuestas técnicas a todas las interrogantes del caso, consulte el documento Word que acompaña esta presentación interactiva.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>🔍 Análisis Forense Digital - TecnoBodega S.A.</strong></p>
+            <p><strong>👨‍🎓 Elaborado por: Santos Benitez Santiago Simon Hernandez</strong></p>
+            <p><strong>📋 Carnet: 2290 21 9304</strong></p>
+            <p>Universidad Mariano Gálvez de Guatemala | Curso: Seguridad y Auditoría de Sistemas</p>
+            <p>Catedrático: Luis Elias Pelicó López | Fecha: 15 de noviembre de 2025</p>
+            <p style="margin-top: 15px; color: var(--text-secondary); font-size: 0.9rem;">
+                Este caso forense es un ejercicio académico diseñado para demostrar los principios de la informática forense, 
+                la importancia de la cadena de custodia, y las consecuencias de violaciones a protocolos establecidos.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // ========== LOADING SCREEN ==========
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ========== PARTICLES.JS CONFIGURATION ==========
+        if (typeof particlesJS !== 'undefined') {
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: '#ffffff'
+                    },
+                    shape: {
+                        type: 'circle',
+                        stroke: {
+                            width: 0,
+                            color: '#000000'
+                        }
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: false,
+                        anim: {
+                            enable: false,
+                            speed: 1,
+                            opacity_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 3,
+                        random: true,
+                        anim: {
+                            enable: false,
+                            speed: 40,
+                            size_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#ffffff',
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: false,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false,
+                        attract: {
+                            enable: false,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: 'repulse'
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: 'push'
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 400,
+                            line_linked: {
+                                opacity: 1
+                            }
+                        },
+                        bubble: {
+                            distance: 400,
+                            size: 40,
+                            duration: 2,
+                            opacity: 8,
+                            speed: 3
+                        },
+                        repulse: {
+                            distance: 200,
+                            duration: 0.4
+                        },
+                        push: {
+                            particles_nb: 4
+                        },
+                        remove: {
+                            particles_nb: 2
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // ========== NAVIGATION FUNCTIONALITY ==========
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.section');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                // Hide all sections with fade effect
+                sections.forEach(section => {
+                    section.style.opacity = '0';
+                    setTimeout(() => {
+                        section.classList.add('hidden');
+                    }, 300);
+                });
+
+                // Show selected section with fade effect
+                const sectionId = button.getAttribute('data-section');
+                const targetSection = document.getElementById(sectionId);
+                setTimeout(() => {
+                    targetSection.classList.remove('hidden');
+                    setTimeout(() => {
+                        targetSection.style.opacity = '1';
+                    }, 50);
+                }, 300);
+
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // ========== SCROLL TO TOP BUTTON ==========
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.display = 'flex';
+            } else {
+                scrollToTopBtn.style.display = 'none';
+            }
+
+            // Update progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ========== INTERSECTION OBSERVER FOR ANIMATIONS ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Add visible class for timeline items
+                    if (entry.target.classList.contains('timeline-item')) {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.evidence-card, .timeline-item, .key-point, .info-badge').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'all 0.6s ease-out';
+                observer.observe(el);
+            });
+        });
+
+        // ========== RESPONSIVE TABLE HANDLING ==========
+        function makeTablesResponsive() {
+            const tables = document.querySelectorAll('.analysis-table');
+            tables.forEach(table => {
+                if (window.innerWidth < 768) {
+                    table.style.fontSize = '0.85rem';
+                } else {
+                    table.style.fontSize = '1rem';
+                }
+            });
+        }
+
+        window.addEventListener('resize', makeTablesResponsive);
+        makeTablesResponsive();
+
+        // ========== HASH COPY FUNCTIONALITY ==========
+        document.querySelectorAll('.hash-display').forEach(hashEl => {
+            hashEl.style.cursor = 'pointer';
+            hashEl.title = 'Click para copiar';
+            hashEl.addEventListener('click', () => {
+                navigator.clipboard.writeText(hashEl.textContent.trim());
+                const originalText = hashEl.textContent;
+                const originalColor = hashEl.style.color;
+                hashEl.textContent = '✓ ¡Hash copiado al portapapeles!';
+                hashEl.style.color = '#51CF66';
+                setTimeout(() => {
+                    hashEl.textContent = originalText;
+                    hashEl.style.color = originalColor;
+                }, 2000);
+            });
+        });
+
+        // ========== SMOOTH SECTION TRANSITIONS ==========
+        sections.forEach(section => {
+            section.style.transition = 'opacity 0.3s ease-in-out';
+        });
+
+        // ========== PARALLAX EFFECT FOR CARDS ==========
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.evidence-card, .key-point');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    const xRotation = ((y - rect.height / 2) / rect.height) * 10;
+                    const yRotation = ((x - rect.width / 2) / rect.width) * -10;
+                    card.style.transform = `perspective(1000px) rotateX(${xRotation}deg) rotateY(${yRotation}deg) translateZ(10px)`;
+                }
+            });
+        });
+
+        // Reset card rotation on mouse leave
+        document.querySelectorAll('.evidence-card, .key-point').forEach(card => {
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // ========== COUNTER ANIMATION ==========
+        function animateCounter(element, target, duration = 2000) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // ========== TYPING EFFECT FOR SUBTITLE ==========
+        const subtitle = document.querySelector('header .subtitle:first-of-type');
+        if (subtitle) {
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            subtitle.style.borderRight = '3px solid var(--primary-color)';
+            
+            let charIndex = 0;
+            function typeWriter() {
+                if (charIndex < originalText.length) {
+                    subtitle.textContent += originalText.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeWriter, 50);
+                } else {
+                    setTimeout(() => {
+                        subtitle.style.borderRight = 'none';
+                    }, 500);
+                }
+            }
+            
+            setTimeout(typeWriter, 1000);
+        }
+
+        // ========== KEYBOARD NAVIGATION ==========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                const activeBtn = document.querySelector('.nav-btn.active');
+                const nextBtn = activeBtn.parentElement.nextElementSibling?.querySelector('.nav-btn');
+                if (nextBtn) nextBtn.click();
+            } else if (e.key === 'ArrowLeft') {
+                const activeBtn = document.querySelector('.nav-btn.active');
+                const prevBtn = activeBtn.parentElement.previousElementSibling?.querySelector('.nav-btn');
+                if (prevBtn) prevBtn.click();
+            } else if (e.key === 'Home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (e.key === 'End') {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+        });
+
+        // ========== EVIDENCE CARD CLICK TO EXPAND ==========
+        document.querySelectorAll('.evidence-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('expanded');
+                const reason = this.querySelector('.evidence-reason');
+                if (reason) {
+                    reason.style.maxHeight = this.classList.contains('expanded') ? reason.scrollHeight + 'px' : '0';
+                }
+            });
+        });
+
+        // ========== ALERT BOX CLOSE FUNCTIONALITY ==========
+        document.querySelectorAll('.alert').forEach(alert => {
+            const closeBtn = document.createElement('span');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = 'position: absolute; top: 10px; right: 10px; cursor: pointer; font-size: 1.5rem; font-weight: bold;';
+            closeBtn.addEventListener('click', () => {
+                alert.style.animation = 'fadeOut 0.3s ease-out';
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 300);
+            });
+            alert.style.position = 'relative';
+            alert.appendChild(closeBtn);
+        });
+
+        // ========== BADGE HOVER EFFECT ==========
+        document.querySelectorAll('.info-badge').forEach(badge => {
+            badge.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05) rotate(2deg)';
+            });
+            badge.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // ========== CONSOLE LOG ==========
+        console.log('%c🔍 Caso Forense Digital - TecnoBodega S.A.', 'color: #1F4E78; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);');
+        console.log('%c👨‍🎓 Elaborado por: Santos Benitez Santiago Simon Hernandez', 'color: #2E75B5; font-size: 16px; font-weight: bold;');
+        console.log('%c📋 Carnet: 2290 21 9304', 'color: #FF6B6B; font-size: 14px; font-weight: bold;');
+        console.log('%c🎓 Universidad Mariano Gálvez de Guatemala', 'color: #6C757D; font-size: 12px;');
+        console.log('%c✅ Sistema de visualización interactiva v2.0', 'color: #51CF66; font-size: 14px;');
+        console.log('%c🚀 Página cargada correctamente con efectos mejorados', 'color: #51CF66; font-size: 12px;');
+        
+        // ========== PERFORMANCE MONITORING ==========
+        window.addEventListener('load', () => {
+            const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+            console.log(`%c⚡ Tiempo de carga: ${loadTime}ms`, 'color: #FF922B; font-size: 12px;');
+        });
+
+        // ========== EASTER EGG - KONAMI CODE ==========
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-konamiSequence.length);
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'rainbow 2s linear infinite';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                    alert('🎉 ¡Código secreto activado! - Desarrollado con pasión por Santos Benitez');
+                }, 2000);
+            }
+        });
+    </script>
+
+    <style>
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(50px); }
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+    </style>
+</body>
+</html>
